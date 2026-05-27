@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Life Series</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+}
+
+nav h1{
+    font-size:2rem;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:#111827;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h2{
+    font-size:5rem;
+    color:#38bdf8;
+    margin-bottom:20px;
+    text-shadow:0 0 25px rgba(56,189,248,0.8);
+}
+
+.hero p{
+    font-size:1.3rem;
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+.hero button{
+    margin-top:30px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.05);
+    background:#7dd3fc;
+}
+
+/* BOOKS */
+
+.books{
+    padding:120px 50px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:80px;
+    color:#38bdf8;
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.book-card{
+    background:#1e293b;
+    border-radius:25px;
+    padding:35px;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.book-card:hover{
+    transform:translateY(-10px);
+}
+
+.book-card h3{
+    font-size:2rem;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.book-card p{
+    line-height:1.8;
+    color:#cbd5e1;
+}
+
+/* BUY SECTION */
+
+.buy{
+    padding:120px 50px;
+    background:#111827;
+    text-align:center;
+}
+
+.buy-box{
+    max-width:800px;
+    margin:auto;
+    background:#1e293b;
+    padding:50px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+.buy-box h2{
+    font-size:3rem;
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+.buy-box p{
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.buy-box a{
+    display:inline-block;
+    padding:15px 40px;
+    background:#38bdf8;
+    color:#0f172a;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.buy-box a:hover{
+    background:#7dd3fc;
+}
+
+/* CHARACTERS */
+
+.characters{
+    padding:120px 50px;
+}
+
+.character-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.character{
+    background:#1e293b;
+    border-radius:25px;
+    padding:30px;
+    transition:0.3s;
+}
+
+.character:hover{
+    transform:scale(1.05);
+}
+
+.character h4{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:1.5rem;
+}
+
+.character p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+/* TIMELINE */
+
+.timeline{
+    padding:120px 50px;
+    background:#111827;
+}
+
+.timeline-box{
+    border-left:4px solid #38bdf8;
+    max-width:900px;
+    margin:auto;
+    padding-left:30px;
+}
+
+.timeline-item{
+    margin-bottom:50px;
+}
+
+.timeline-item h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.timeline-item p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    background:#020617;
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<h1>Street Life</h1>
+<ul>
+<li>Home</li>
+<li>Books</li>
+<li>Characters</li>
+<li>Buy</li>
+</ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="hero-content">
+<h2>STREET LIFE SERIES</h2>
+<p>
+A story of friendship, rivalry, change, and growing up on one unforgettable street.
+</p>
+<button>Explore The Street</button>
+</div>
+</section>
+
+<!-- BOOKS -->
+
+<section class="books">
+<h2 class="section-title">The Book Series</h2>
+
+<div class="book-grid">
+
+<div class="book-card">
+<h3>Street Life (2023)</h3>
+<p>The beginning of the Up the Hill Gang. Hat Ball is invented and the street becomes a world of adventure.</p>
+</div>
+
+<div class="book-card">
+<h3>Battle Lines (2024)</h3>
+<p>The Down the Hill Gang rises. Rivalries grow and the street becomes divided.</p>
+</div>
+
+<div class="book-card">
+<h3>The Street Falls Apart (2025)</h3>
+<p>Jude moves away. The street grows quiet until one idea brings everyone back together.</p>
+</div>
+
+<div class="book-card">
+<h3>The Get Together (2026)</h3>
+<p>New kids arrive. The girl gang forms. The street is reborn with new energy.</p>
+</div>
+
+</div>
+</section>
+
+<!-- BUY -->
+
+<section class="buy">
+<div class="buy-box">
+<h2>Buy The Books</h2>
+<p>The Street Life series is available now on Amazon Kindle Direct Publishing.</p>
+<a href="#">Buy On Amazon</a>
+</div>
+</section>
+
+<div class="character-grid">
+
+<div class="character">
+<h4>[Sam](ca://s?q=Tell_me_more_about_Sam)</h4>
+<p>
+The main leader of Up the Hill. Confident, competitive, and the one who keeps the street alive. 
+Sam invented most of the games, settled arguments, and kept the group together during the 
+Battle Lines era. Known for being fast, loud, and always ready for a challenge.
+</p>
+</div>
+
+<div class="character">
+<h4>[Joel](ca://s?q=Tell_me_more_about_Joel)</h4>
+<p>
+One of the original members. Joel is the calm thinker of the group — the one who plans strategies 
+during Hat Ball and helps Sam make decisions. He’s loyal, clever, and always tries to avoid drama.
+</p>
+</div>
+
+<div class="character">
+<h4>[Jacob](ca://s?q=Tell_me_more_about_Jacob)</h4>
+<p>
+A strong early member who helped shape the street’s first era. Jacob is funny, energetic, and 
+always ready to start a new game. He’s the one who brings hype and excitement to the group.
+</p>
+</div>
+
+<div class="character">
+<h4>[Jude](ca://s?q=Tell_me_more_about_Jude)</h4>
+<p>
+The inventor of Hat Ball — the most iconic street game. Jude is creative, unpredictable, and 
+always experimenting with new ideas. His move away in 2025 caused the street to fall apart.
+</p>
+</div>
+
+<div class="character">
+<h4>[Joseph](ca://s?q=Tell_me_more_about_Joseph)</h4>
+<p>
+A key early member who helped build the Up the Hill identity. Joseph is competitive, determined, 
+and always ready to defend the street. He played a major role in the early rivalries.
+</p>
+</div>
+
+<div class="character">
+<h4>[George](ca://s?q=Tell_me_more_about_George)</h4>
+<p>
+One of the strongest personalities in the early gang. George is bold, fearless, and sometimes 
+chaotic — but always loyal. He helped shape the street’s golden age.
+</p>
+</div>
+
+<div class="character">
+<h4>[Second George (Joe)](ca://s?q=Tell_me_more_about_Second_George)</h4>
+<p>
+Also known as Joe. He arrived during The Get Together era and became the “new George” of the 
+street. He brought fresh energy, helped rebuild the group, and became a bridge between the old 
+and new generations.
+</p>
+</div>
+
+<div class="character">
+<h4>[Tyler](ca://s?q=Tell_me_more_about_Tyler)</h4>
+<p>
+Leader of Down the Hill. Smart, strategic, and always ready for a rivalry. Tyler is the reason 
+the Battle Lines era became so intense. He respects Sam but will never admit it.
+</p>
+</div>
+
+<div class="character">
+<h4>[Daniel](ca://s?q=Tell_me_more_about_Daniel)</h4>
+<p>
+Second-in-command of Down the Hill. Quiet but powerful. Daniel is the one who keeps the group 
+disciplined and focused. He rarely speaks — but when he does, everyone listens.
+</p>
+</div>
+
+<div class="character">
+<h4>[Asher](ca://s?q=Tell_me_more_about_Asher)</h4>
+<p>
+A defensive player for Down the Hill. Asher is fast, sharp, and always watching. He’s the one 
+who spots weaknesses in the other team and calls out strategies.
+</p>
+</div>
+
+<div class="character">
+<h4>[Noah](ca://s?q=Tell_me_more_about_Noah)</h4>
+<p>
+A strong fighter and loyal member of Down the Hill. Noah is fearless and always ready to jump 
+into action. He’s the muscle of the group.
+</p>
+</div>
+
+<div class="character">
+<h4>[Emelia](ca://s?q=Tell_me_more_about_Emelia)</h4>
+<p>
+The spy of Down the Hill. Emelia is sneaky, clever, and excellent at gathering information. 
+She played a major role in the Battle Lines era.
+</p>
+</div>
+
+<div class="character">
+<h4>[Abner](ca://s?q=Tell_me_more_about_Abner)</h4>
+<p>
+One of the kids who helped revive the street in 2026. Abner is friendly, energetic, and great 
+at bringing people together. He helped unite the new generation.
+</p>
+</div>
+
+<div class="character">
+<h4>[Abel](ca://s?q=Tell_me_more_about_Abel)</h4>
+<p>
+A new generation member who quickly became part of the core group. Abel is creative, funny, 
+and always ready to try new games.
+</p>
+</div>
+
+<div class="character">
+<h4>[Maria](ca://s?q=Tell_me_more_about_Maria)</h4>
+<p>
+A leader in the girl gang. Maria is confident, bold, and not afraid to challenge the boys. 
+She helped reshape the street during The Get Together era.
+</p>
+</div>
+
+<div class="character">
+<h4>[Sophia](ca://s?q=Tell_me_more_about_Sophia)</h4>
+<p>
+Part of the girl gang. Sophia is smart, strategic, and excellent at planning. She helped 
+organise the new street games in 2026.
+</p>
+</div>
+
+<div class="character">
+<h4>[Abia](ca://s?q=Tell_me_more_about_Abia)</h4>
+<p>
+A new generation member who brought a lot of excitement to the street. Abia is fast, playful, 
+and always ready to join any game.
+</p>
+</div>
+
+<div class="character">
+<h4>[Abanna](ca://s?q=Tell_me_more_about_Abanna)</h4>
+<p>
+One of the kids who helped rebuild the street after the quiet years. Abanna is kind, social, 
+and great at making everyone feel included.
+</p>
+</div>
+
+<div class="character">
+<h4>[Frank & Freddie](ca://s?q=Tell_me_more_about_Frank_and_Freddie)</h4>
+<p>
+The guinea pigs who became part of the street’s story. Frank is calm and gentle; Freddie was 
+energetic and curious. They became symbols of friendship and comfort during the street’s 
+changing years.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- TIMELINE -->
+
+<section class="timeline">
+<h2 class="section-title">Street Timeline</h2>
+
+<div class="timeline-box">
+<div class="timeline-item"><h3>2023</h3><p>Up the Hill forms. Hat Ball begins.</p></div>
+<div class="timeline-item"><h3>2024</h3><p>Battle Lines begin.</p></div>
+<div class="timeline-item"><h3>2025</h3><p>Jude moves away.</p></div>
+<div class="timeline-item"><h3>2026</h3><p>New kids arrive. Street reborn.</p></div>
+</div>
+</section>
+
+<footer>
+<p>© Street Life Series </p>
+</footer>
+
+</body>
+</html>
